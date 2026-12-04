@@ -26,6 +26,45 @@
 
   </script>
 
+  <!-- Compact video players: preserve each MP4's native display aspect ratio. -->
+  <style>
+    .baqing-news-item .baqing-rupture-figure {
+      width: 100%; max-width: 360px; margin: 10px 0 12px;
+    }
+    .baqing-news-item #baqing-wavefields {
+      max-width: 612px; margin: 14px 0 10px;
+    }
+    .baqing-news-item .baqing-wavefield-row {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start;
+    }
+    .baqing-news-item .baqing-wavefield-figure {
+      flex: 0 1 300px; width: 100%; max-width: 300px;
+      min-width: 0; margin: 0;
+    }
+    .baqing-news-item video {
+      display: block !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 260px !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      background: #111;
+      border-radius: 4px;
+    }
+    .baqing-news-item .baqing-rupture-figure video {
+      max-height: 280px !important;
+    }
+    .baqing-news-item video:fullscreen {
+      width: 100% !important; height: 100% !important;
+      max-width: none !important; max-height: none !important;
+      border-radius: 0;
+    }
+    .baqing-news-item figure figcaption {
+      font-size: 12px; line-height: 1.4; margin-top: 5px;
+    }
+  </style>
+
 </head>
 <body>
 <div id="sidebar">
@@ -148,13 +187,13 @@
             <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4" target="_blank" rel="noopener noreferrer">open the animation on GitHub</a>.
           </figcaption>
         </figure>
-        <section id="baqing-wavefields" aria-label="Simulated seismic wavefields" style="max-width:1000px; margin:18px 0 12px;">
+        <section id="baqing-wavefields" aria-label="Simulated seismic wavefields">
           <div style="font-size:16px; font-weight:bold; margin-bottom:6px;">Simulated Seismic Wavefields with Realistic Topography</div>
           <div style="margin-bottom:10px;">Horizontal components of the simulated wavefield for the 2026 Baqing earthquake.</div>
-          <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start;">
-            <figure style="flex:1 1 280px; min-width:0; margin:0;">
+          <div class="baqing-wavefield-row">
+            <figure class="baqing-wavefield-figure">
               <div style="font-weight:bold; margin-bottom:6px;">East–West (EW) component</div>
-              <video controls playsinline preload="none" style="display:block; width:100%; height:auto; background:#111; border-radius:4px;" aria-label="Simulated EW wavefield of the 2026 Baqing earthquake">
+              <video controls playsinline preload="metadata" aria-label="Simulated EW wavefield of the 2026 Baqing earthquake">
                 <source src="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ew.mp4" type="video/mp4" />
                 Your browser cannot play this video. <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ew.mp4">Open on GitHub</a>.
               </video>
@@ -163,9 +202,9 @@
                 [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ew.mp4" target="_blank" rel="noopener noreferrer">Open MP4</a>]
               </figcaption>
             </figure>
-            <figure style="flex:1 1 280px; min-width:0; margin:0;">
+            <figure class="baqing-wavefield-figure">
               <div style="font-weight:bold; margin-bottom:6px;">North–South (NS) component</div>
-              <video controls playsinline preload="none" style="display:block; width:100%; height:auto; background:#111; border-radius:4px;" aria-label="Simulated NS wavefield of the 2026 Baqing earthquake">
+              <video controls playsinline preload="metadata" aria-label="Simulated NS wavefield of the 2026 Baqing earthquake">
                 <source src="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ns.mp4" type="video/mp4" />
                 Your browser cannot play this video. <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ns.mp4">Open on GitHub</a>.
               </video>
