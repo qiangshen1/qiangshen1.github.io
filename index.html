@@ -26,41 +26,43 @@
 
   </script>
 
-  <!-- Compact, responsive three-video gallery; preserve native MP4 aspect ratios. -->
+  <!-- Three aligned video panels with identical player dimensions. -->
   <style>
+    .baqing-news-item .baqing-project-link {
+      margin: 8px 0 12px;
+      font-size: 13px;
+    }
     .baqing-news-item .baqing-video-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 12px;
-      max-width: 774px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 14px;
+      width: 100%;
+      max-width: 900px;
       margin: 12px 0 10px;
     }
     .baqing-news-item .baqing-video-figure {
-      display: block;
-      flex: 1 1 175px;
-      width: 100%;
-      max-width: 215px;
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       margin: 0;
       box-sizing: border-box;
     }
-    .baqing-news-item .baqing-rupture-figure {
-      flex: 1.48 1 260px;
-      max-width: 320px;
-    }
     .baqing-news-item .baqing-video-title {
+      display: flex;
+      align-items: flex-end;
+      min-height: 34px;
       font-weight: bold;
       font-size: 13px;
       line-height: 1.4;
-      margin: 0 0 6px;
+      margin: 0 0 7px;
     }
     .baqing-news-item .baqing-video-figure video {
       display: block !important;
       width: 100% !important;
-      height: auto !important;
-      max-width: 100% !important;
-      max-height: none !important;
+      height: 180px !important;
+      min-height: 180px !important;
+      max-height: 180px !important;
       aspect-ratio: auto !important;
       object-fit: contain !important;
       background: #111;
@@ -69,14 +71,26 @@
     .baqing-news-item .baqing-video-figure video:fullscreen {
       width: 100% !important;
       height: 100% !important;
-      max-width: none !important;
+      min-height: 0 !important;
       max-height: none !important;
       border-radius: 0;
     }
     .baqing-news-item .baqing-video-figure figcaption {
+      min-height: 34px;
       font-size: 12px;
-      line-height: 1.4;
-      margin: 5px 0 0;
+      line-height: 1.5;
+      margin: 6px 0 0;
+    }
+    @media (max-width: 760px) {
+      .baqing-news-item .baqing-video-row {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+      .baqing-news-item .baqing-video-figure video {
+        height: 200px !important;
+        min-height: 200px !important;
+        max-height: 200px !important;
+      }
     }
   </style>
 
@@ -186,10 +200,8 @@
           The simulated east–west (EW) and north–south (NS) wavefield animations
           illustrate seismic-wave propagation in a three-dimensional model with realistic surface topography.
         </div>
-        <div class="baqing-news-links">
-          [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim" target="_blank" rel="noopener noreferrer">Project &amp; Details</a>]
-          [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb.srf" target="_blank" rel="noopener noreferrer">Source Model (SRF)</a>]
-          [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4" target="_blank" rel="noopener noreferrer">Rupture Animation (MP4)</a>]
+        <div class="baqing-project-link">
+          Project repository: <a href="https://github.com/qiangshen1/XZBaqing_Eqsim" target="_blank" rel="noopener noreferrer">XZBaqing_Eqsim</a>
         </div>
         <div class="baqing-video-row" aria-label="Source rupture and simulated seismic wavefield animations">
           <figure class="baqing-video-figure baqing-rupture-figure">
@@ -199,8 +211,8 @@
               Your browser cannot play this video. <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4">Open on GitHub</a>.
             </video>
             <figcaption>
-              [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4" target="_blank" rel="noopener noreferrer">Watch on GitHub</a>]
-              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4" target="_blank" rel="noopener noreferrer">Open MP4</a>]
+              [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing-Spatial_hyb.srf" target="_blank" rel="noopener noreferrer">Source model (SRF)</a>]
+              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing-Spatial_hyb_rupture_movie_sound.mp4" target="_blank" rel="noopener noreferrer">Open rupture animation (MP4)</a>]
             </figcaption>
           </figure>
           <figure class="baqing-video-figure">
@@ -210,8 +222,7 @@
               Your browser cannot play this video. <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ew.mp4">Open on GitHub</a>.
             </video>
             <figcaption>
-              [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ew.mp4" target="_blank" rel="noopener noreferrer">Watch on GitHub</a>]
-              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ew.mp4" target="_blank" rel="noopener noreferrer">Open MP4</a>]
+              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ew.mp4" target="_blank" rel="noopener noreferrer">Open EW wavefield (MP4)</a>]
             </figcaption>
           </figure>
           <figure class="baqing-video-figure">
@@ -221,8 +232,7 @@
               Your browser cannot play this video. <a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ns.mp4">Open on GitHub</a>.
             </video>
             <figcaption>
-              [<a href="https://github.com/qiangshen1/XZBaqing_Eqsim/blob/master/Baqing_Topo_snapshot-ns.mp4" target="_blank" rel="noopener noreferrer">Watch on GitHub</a>]
-              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ns.mp4" target="_blank" rel="noopener noreferrer">Open MP4</a>]
+              [<a href="https://raw.githubusercontent.com/qiangshen1/XZBaqing_Eqsim/master/Baqing_Topo_snapshot-ns.mp4" target="_blank" rel="noopener noreferrer">Open NS wavefield (MP4)</a>]
             </figcaption>
           </figure>
         </div>
